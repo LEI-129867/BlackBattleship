@@ -28,17 +28,24 @@ Product backlog em Scrum do jogo de Batalha Naval online do papergames.io. Foi c
 
 ## Resumo
 
-| ID            | User Story | Épico | Prioridade | Estimativa | Automatizável |
-|---------------| --- | --- | --- | --- | --- |
-| [US01](#us01) | Abrir a página do jogo | E1 Página do jogo e navegação | Must | 1 | ✅ |
-| [US02](#us02) | Navegar para o jogo a partir do menu | E1 Página do jogo e navegação | Must | 2 | ✅ |
-| [US03](#us03) | Ver jogos semelhantes | E1 Página do jogo e navegação | Could | 1 | ✅ |
-| [US04](#us04) | Convidar um amigo por ligação | E2 Modos de jogo e acesso | Must | 5 | ✅ |
-| [US05](#us05) | Ver a classificação diária | E6 Classificações e torneios | Should | 2 | ✅ |
-| [US06](#us06) | Criar um torneio privado | E6 Classificações e torneios | Should | 5 | ✅ |
-| [US07](#us07) | Ler as regras do jogo | E7 Ajuda e regras | Must | 1 | ✅ |
-| [US08](#us08) | Explorar a loja | E10 Loja | Could | 2 | ✅ |
-
+| ID            | User Story | Épico | Prioridade | Estimativa | Automatizável
+|---------------| --- | --- | --- | --- | --- | 
+| [US01](#us01) | Abrir a página do jogo | E1 Página do jogo e navegação | Must | 1 | ✅ 
+| [US02](#us02) | Navegar para o jogo a partir do menu | E1 Página do jogo e navegação | Must | 2 | ✅ 
+| [US03](#us03) | Ver jogos semelhantes | E1 Página do jogo e navegação | Could | 1 | ✅ 
+| [US04](#us04) | Convidar um amigo por ligação | E2 Modos de jogo e acesso | Must | 5 | ✅ 
+| [US05](#us05) | Ver a classificação diária | E6 Classificações e torneios | Should | 2 | ✅ 
+| [US06](#us06) | Criar um torneio privado | E6 Classificações e torneios | Should | 5 | ✅ 
+| [US07](#us07) | Ler as regras do jogo | E7 Ajuda e regras | Must | 1 | ✅ 
+| [US08](#us08) | Explorar a loja | E10 Loja | Could | 2 | ✅ 
+| [US09](#us09) | Jogar contra o robô | E2 Modos de jogo e acesso | Must | 5 | ✅ 
+| [US10](#us10) | Escolher um nickname como convidado | E2 Modos de jogo e acesso | Must | 3 | ✅ 
+| [US11](#us11) | Consultar o arsenal | E5 Armas | Should | 3 | ✅ 
+| [US12](#us12) | Conhecer o ranking RANKA | E6 Classificações e torneios | Should | 2 | ✅ 
+| [US13](#us13) | Consultar "Os meus torneios" | E6 Classificações e torneios | Could | 2 | ✅ 
+| [US14](#us14) | Ler dicas de estratégia | E7 Ajuda e regras | Could | 1 | ✅
+| [US15](#us15) | Abrir os guias de jogo | E7 Ajuda e regras | Could | 1 | ✅ 
+| [US16](#us16) | Seguir o papergames nas redes sociais | E9 Comunidade e informação legal | Could | 1 | ✅ 
 ---
 
 ## E1 — Página do jogo e navegação
@@ -153,7 +160,107 @@ Prioridade: Could · Estimativa: 2 SP · Automatizável: ✅
 2. **Dado** que estou na loja, **então** existem as categorias "Coins", "Monsters", "Emojis" e "Boosters".
 
 ---
+<a id="us09"></a>
+### US09 — Jogar contra o robô
 
+**Como** jogador, **quero** jogar contra o computador, **para** jogar a qualquer hora, mesmo sem adversários disponíveis.
+
+Prioridade: Must · Estimativa: 5 SP · Automatizável: ✅
+
+**Critérios de aceitação**
+1. **Dado** que estou na página da Batalha Naval, **quando** clico em "Play vs robot", **então** começa uma partida contra o robô, sem ser preciso criar conta.¹
+2. **Dado** que a partida começou, **então** são apresentadas a minha grelha e a grelha do robô.¹
+3. **Dado** que a partida começou, **então** o robô joga automaticamente na vez dele, sem intervenção do utilizador.¹
+   <a id="us10"></a>
+### US10 — Escolher um nickname como convidado
+
+**Como** visitante, **quero** escolher um nickname sem criar conta, **para** ser identificado pelos adversários.
+
+Prioridade: Must · Estimativa: 3 SP · Automatizável: ✅
+
+**Critérios de aceitação**
+1. **Dado** que ainda não defini um nickname, **quando** inicio uma partida, **então** é-me pedido um nickname.¹
+2. **Dado** que introduzi um nickname e confirmei, **então** a janela fecha e o nickname aparece associado ao meu lado da partida.¹
+3. **Dado** que já defini um nickname, **quando** inicio outra partida na mesma sessão, **então** o nickname não volta a ser pedido.¹
+---
+
+
+
+<a id="us11"></a>
+### US11 — Consultar o arsenal
+
+**Como** jogador, **quero** ver as armas que tenho e escolher qual usar, **para** decidir o tipo de tiro.
+
+Prioridade: Should · Estimativa: 3 SP · Automatizável: ✅
+
+**Critérios de aceitação**
+1. **Dado** que a partida começou, **então** o míssil simples (1 casa) está disponível sem limite de utilizações.
+2. **Dado** que a partida começou, **então** tenho 2 grandes mísseis disponíveis.
+3. **Dado** que escolho uma arma, **então** fica assinalada como a arma ativa para o próximo tiro.¹
+---
+
+
+
+<a id="us12"></a>
+### US12 — Conhecer o ranking RANKA
+
+**Como** jogador, **quero** perceber como funciona o ranking geral, **para** saber como subir na classificação.
+
+Prioridade: Should · Estimativa: 2 SP · Automatizável: ✅
+
+**Critérios de aceitação**
+1. **Dado** que estou na página da Batalha Naval, **então** é visível a secção "RANKA" com o texto "General ranking since 30 days.".
+2. **Quando** clico em "Learn more", **então** abre `https://papergames.io/en/blog/ranka`.
+3. **Dado** que estou nessa página, **então** é explicado que cada jogador começa com 1000 pontos e que o ranking cobre os últimos 30 dias.
+   <a id="us13"></a>
+### US13 — Consultar "Os meus torneios"
+
+**Como** organizador, **quero** ver a lista dos torneios que criei, **para** os gerir.
+
+Prioridade: Could · Estimativa: 2 SP · Automatizável: ✅
+
+**Critérios de aceitação**
+1. **Dado** que abro "My tournaments" no menu, **então** o URL é `https://papergames.io/en/t/my-tournaments` e o cabeçalho é "My tournaments".
+2. **Dado** que estou nessa página, **então** a tabela tem as colunas "Tournament name", "Mode", "Game", "Number of participants", "Status" e "Created at".
+3. **Dado** que ainda não criei torneios, **então** a tabela não tem linhas e a paginação mostra "0 of 0", com "Items per page:" igual a 10.
+4. **Quando** clico em "Create tournament" nessa página, **então** abre a página de criação de torneios.
+---
+
+
+
+<a id="us14"></a>
+### US14 — Ler dicas de estratégia
+
+**Como** jogador, **quero** ler dicas de estratégia, **para** ganhar mais partidas.
+
+Prioridade: Could · Estimativa: 1 SP · Automatizável: ✅
+
+**Critérios de aceitação**
+1. **Dado** que estou na página da Batalha Naval, **então** existe a secção "Battleships strategy: tactics to win".
+2. **Dado** que estou nessa secção, **então** existem as subsecções "Maximizing your chances of a hit when starting a game" e "Targeting effectively".
+   <a id="us15"></a>
+### US15 — Abrir os guias de jogo
+
+**Como** jogador, **quero** aceder aos guias de jogo, **para** aprender as regras dos vários jogos.
+
+Prioridade: Could · Estimativa: 1 SP · Automatizável: ✅
+
+**Critérios de aceitação**
+1. **Dado** que abro o menu, **quando** escolho "Game guides", **então** abre `https://papergames.io/docs/game-guides/`.
+---
+
+
+
+<a id="us16"></a>
+### US16 — Seguir o papergames nas redes sociais
+
+**Como** jogador, **quero** encontrar as redes sociais do site, **para** acompanhar novidades e falar com outros jogadores.
+
+Prioridade: Could · Estimativa: 1 SP · Automatizável: ✅
+
+**Critérios de aceitação**
+1. **Dado** que estou em qualquer página, **então** o rodapé tem a secção "Follow us" com Discord, 𝕏, Facebook, YouTube e Instagram.
+2. **Dado** que inspeciono a ligação do Discord, **então** aponta para `discord.gg`.
 ## Fontes consultadas (27/11/2026)
 
 - [Battleship Online](https://papergames.io/en/battleship)
