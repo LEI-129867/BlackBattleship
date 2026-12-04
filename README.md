@@ -105,9 +105,9 @@ Prioridade: Could · Estimativa: 1 SP · Automatizável: ✅
 Prioridade: Must · Estimativa: 5 SP · Automatizável: ✅ (com duas sessões do WebDriver)
 
 **Critérios de aceitação**
-1. **Dado** que estou na página da Batalha Naval, **quando** clico em "Play with a friend", **então** é apresentada uma ligação única de convite, que posso copiar.¹
-2. **Dado** que tenho a ligação, **quando** um segundo jogador a abre noutro browser, **então** entra na mesma partida sem ser preciso criar conta.¹
-3. **Dado** que os dois jogadores estão na partida, **então** o jogo começa e é indicado de quem é a vez.¹
+1. **Dado** que estou na página da Batalha Naval, **quando** clico em "Play with a friend", **então** é apresentada uma ligação única de convite, que posso copiar.
+2. **Dado** que tenho a ligação, **quando** um segundo jogador a abre noutro browser, **então** entra na mesma partida sem ser preciso criar conta.
+3. **Dado** que os dois jogadores estão na partida, **então** o jogo começa e é indicado de quem é a vez.
 
 ---
 
@@ -124,8 +124,6 @@ Prioridade: Should · Estimativa: 2 SP · Automatizável: ✅
 1. **Dado** que estou na página da Batalha Naval, **então** é visível "Daily leaderboard, ends in" seguido de uma contagem decrescente no formato hh:mm:ss.
 2. **Quando** clico em "See all", **então** abre a classificação completa do torneio diário.
 
-> Nota: a 27/11/2026, o endereço da ligação "See all" era `https://papergames.io/en/t/null`. Um teste ao critério 2 pode, por isso, revelar um defeito.
-
 <a id="us06"></a>
 ### US06 — Criar um torneio privado
 
@@ -136,7 +134,9 @@ Prioridade: Should · Estimativa: 5 SP · Automatizável: ✅
 **Critérios de aceitação**
 1. **Dado** que estou na página da Batalha Naval, **quando** clico em "Create tournament", **então** abre `https://papergames.io/en/t/create-tournament`.
 2. **Dado** que estou nessa página, **então** existe um campo para o nome do torneio, com a indicação "This is what your friends will see".
-3. **Dado** que preenchi o nome e confirmei, **então** é gerada uma ligação única para partilhar o torneio.¹
+3. **Dado** que preenchi o nome e confirmei, **então** é gerada uma ligação única para partilhar o torneio.
+
+> Nota (28/11/2026): ao confirmar a criação do torneio sem sessão iniciada, o site apresenta a janela de início de sessão ("Welcome back!") em vez de gerar a ligação de partilha, fazendo o teste ao critério 3 falhar por bloqueio de autenticação.
 
 ---
 
