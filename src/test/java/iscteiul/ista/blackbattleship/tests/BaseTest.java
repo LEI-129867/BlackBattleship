@@ -13,6 +13,10 @@ abstract class BaseTest {
 
     @BeforeAll
     static void configurar() {
+        org.openqa.selenium.chrome.ChromeOptions o = new org.openqa.selenium.chrome.ChromeOptions();
+        o.addArguments("--disable-gpu", "--disable-dev-shm-usage", "--no-sandbox",
+                "--remote-allow-origins=*", "--disable-extensions");
+        Configuration.browserCapabilities = o;
         Configuration.browser = "chrome";
         Configuration.browserSize = "1920x1080";
         Configuration.timeout = 10000;

@@ -7,6 +7,7 @@ import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.executeJavaScript;
 import static com.codeborne.selenide.Selenide.open;
 import static com.codeborne.selenide.ClickOptions.usingJavaScript;
+import static com.codeborne.selenide.Selenide.closeWebDriver;
 
 /** Base dos Page Objects: URLs comuns e tratamento do banner de cookies. */
 public abstract class BasePage {
@@ -16,7 +17,10 @@ public abstract class BasePage {
     /** Abre o URL e elimina o banner de consentimento, se existir. */
     protected void abrirUrl(String url) {
         try { open(url); }
-        catch (org.openqa.selenium.TimeoutException e) { open(url); } // às vezes o banner bloqueia a abertura da página
+        catch (org.openqa.selenium.TimeoutException e) {
+            closeWebDriver();   // descarta o browser avariado
+            open(url);          // tenta de novo com um browser novo
+        } // às vezes o banner bloqueia a abertura da página
         fecharCookies();
     }
 
