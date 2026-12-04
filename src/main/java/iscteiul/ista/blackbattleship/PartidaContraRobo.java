@@ -59,6 +59,11 @@ public class PartidaContraRobo {
     public enum ResultadoTiro {
         /** O tiro acertou num navio: a casa mostra fogo. */
         FOGO,
+        /**
+         * O navio desta casa já foi afundado: a casa mostra uma caveira em vez de fogo.
+         * Quando um navio é afundado, todas as casas dele passam a este estado.
+         */
+        AFUNDADO,
         /** O tiro falhou: a casa mostra um salpico de água. */
         AGUA,
         /** A casa ainda não foi atingida. */
@@ -107,10 +112,11 @@ public class PartidaContraRobo {
     }
 
     /**
-     * Abre a página da Batalha Naval.
+     * Abre a página da Batalha Naval e, se a janela de cookies aparecer, aceita-os.
      */
     public void abrir() {
         driver.get(URL);
+        ConsentimentoCookies.esperarEAceitar(driver, Duration.ofSeconds(5));
     }
 
     /**
@@ -132,7 +138,8 @@ public class PartidaContraRobo {
             if (tentativa > 1) {
                 abrir();
             }
-            espera.until(ExpectedConditions.elementToBeClickable(BOTAO_JOGAR_CONTRA_ROBO)).click();
+            ConsentimentoCookies.clicar(driver,
+                    espera.until(ExpectedConditions.elementToBeClickable(BOTAO_JOGAR_CONTRA_ROBO)));
 
             espera.until(ExpectedConditions.or(
                     ExpectedConditions.presenceOfElementLocated(CAMPO_NICKNAME),
@@ -188,9 +195,11 @@ public class PartidaContraRobo {
      * @param arma arma a escolher
      */
     public void escolherArma(Arma arma) {
-        espera.until(ExpectedConditions.elementToBeClickable(Arma.MISSIL_SIMPLES.botao())).click();
+        ConsentimentoCookies.clicar(driver,
+                espera.until(ExpectedConditions.elementToBeClickable(Arma.MISSIL_SIMPLES.botao())));
         if (arma != Arma.MISSIL_SIMPLES) {
-            espera.until(ExpectedConditions.elementToBeClickable(arma.botao())).click();
+            ConsentimentoCookies.clicar(driver,
+                    espera.until(ExpectedConditions.elementToBeClickable(arma.botao())));
         }
         espera.until(ExpectedConditions.attributeContains(arma.botao(), "class", "is-selected"));
     }
@@ -228,7 +237,7 @@ public class PartidaContraRobo {
      * @param coluna coluna da casa, de 0 a 9
      */
     public void clicarNaCasaDoAdversario(int linha, int coluna) {
-        driver.findElement(casaDoAdversario(linha, coluna)).click();
+        ConsentimentoCookies.clicar(driver, driver.findElement(casaDoAdversario(linha, coluna)));
     }
 
     /**
@@ -236,12 +245,16 @@ public class PartidaContraRobo {
      *
      * @param linha  linha da casa, de 0 a 9
      * @param coluna coluna da casa, de 0 a 9
-     * @return {@link ResultadoTiro#FOGO}, {@link ResultadoTiro#AGUA} ou {@link ResultadoTiro#NENHUM}
+     * @return {@link ResultadoTiro#FOGO}, {@link ResultadoTiro#AFUNDADO}, {@link ResultadoTiro#AGUA}
+     * ou {@link ResultadoTiro#NENHUM}
      */
     public ResultadoTiro resultadoDaCasa(int linha, int coluna) {
         By casa = casaDoAdversario(linha, coluna);
         if (!driver.findElements(new ByChained(casa, By.cssSelector(".fire"))).isEmpty()) {
             return ResultadoTiro.FOGO;
+        }
+        if (!driver.findElements(new ByChained(casa, By.cssSelector(".skull"))).isEmpty()) {
+            return ResultadoTiro.AFUNDADO;
         }
         if (!driver.findElements(new ByChained(casa, By.cssSelector(".no-hit"))).isEmpty()) {
             return ResultadoTiro.AGUA;
@@ -307,8 +320,10 @@ public class PartidaContraRobo {
      * @param nickname nickname a escrever
      */
     private void escolherNickname(String nickname) {
+        ConsentimentoCookies.aceitarSeVisivel(driver);
         espera.until(ExpectedConditions.visibilityOfElementLocated(CAMPO_NICKNAME)).sendKeys(nickname);
-        espera.until(ExpectedConditions.elementToBeClickable(BOTAO_CONTINUAR)).click();
+        ConsentimentoCookies.clicar(driver,
+                espera.until(ExpectedConditions.elementToBeClickable(BOTAO_CONTINUAR)));
     }
 
     /**
