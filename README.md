@@ -160,6 +160,7 @@ Prioridade: Could · Estimativa: 2 SP · Automatizável: ✅
 2. **Dado** que estou na loja, **então** existem as categorias "Coins", "Monsters", "Emojis" e "Boosters".
 
 ---
+## E2 - Modos de jogo e acesso
 <a id="us09"></a>
 ### US09 — Jogar contra o robô
 
@@ -184,7 +185,7 @@ Prioridade: Must · Estimativa: 3 SP · Automatizável: ✅
 3. **Dado** que já defini um nickname, **quando** inicio outra partida na mesma sessão, **então** o nickname não volta a ser pedido.¹
 ---
 
-
+## E5 — Armas
 
 <a id="us11"></a>
 ### US11 — Consultar o arsenal
@@ -199,7 +200,7 @@ Prioridade: Should · Estimativa: 3 SP · Automatizável: ✅
 3. **Dado** que escolho uma arma, **então** fica assinalada como a arma ativa para o próximo tiro.¹
 ---
 
-
+## E6 — Classificação e torneios
 
 <a id="us12"></a>
 ### US12 — Conhecer o ranking RANKA
@@ -226,7 +227,7 @@ Prioridade: Could · Estimativa: 2 SP · Automatizável: ✅
 4. **Quando** clico em "Create tournament" nessa página, **então** abre a página de criação de torneios.
 ---
 
-
+## E7 - Ajuda e regras
 
 <a id="us14"></a>
 ### US14 — Ler dicas de estratégia
@@ -249,7 +250,7 @@ Prioridade: Could · Estimativa: 1 SP · Automatizável: ✅
 1. **Dado** que abro o menu, **quando** escolho "Game guides", **então** abre `https://papergames.io/docs/game-guides/`.
 ---
 
-
+## E9 - Comunidade e informação legal
 
 <a id="us16"></a>
 ### US16 — Seguir o papergames nas redes sociais
