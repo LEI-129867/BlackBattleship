@@ -27,6 +27,8 @@ public class UserStory6 {
             By.cssSelector(".btn-secondary");
     private static final By BOTAO_COPIAR_LIGACAO =
             By.xpath("//button[contains(.,'Copy')]");
+    private static final By JANELA_LOGIN =
+            By.xpath("//*[contains(text(),'Welcome back')]");
 
     private final WebDriver driver;
     private final WebDriverWait wait;
@@ -85,6 +87,18 @@ public class UserStory6 {
                 ExpectedConditions.elementToBeClickable(BOTAO_CRIAR_E_PARTILHAR)
         );
         botaoConfirmar.click();
+    }
+
+    /**
+     * Verifica se o site apresenta a janela de início de sessão, que surge ao
+     * confirmar a criação do torneio sem sessão iniciada.
+     *
+     * @return {@code true} se a janela de login estiver visível
+     */
+    public boolean estaJanelaLoginVisivel() {
+        return wait.until(
+                ExpectedConditions.visibilityOfElementLocated(JANELA_LOGIN)
+        ).isDisplayed();
     }
 
     /**
