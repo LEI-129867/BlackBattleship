@@ -1,0 +1,1721 @@
+{
+  "id": "f7aeb358-7e01-4da7-b47b-a31a65e45073",
+  "version": "2.0",
+  "name": "TestSuite_129888",
+  "url": "https://papergames.io",
+  "tests": [
+    {
+      "id": "c264dc19-e768-45fb-b740-d97d2104b653",
+      "name": "UserStoryTest17",
+      "commands": [
+        {
+          "id": "6d4fcde7-0f77-4941-b2f2-49bd269ed78c",
+          "comment": "Abri a página da Batalha Naval",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "19bbefcd-0bad-4528-9a44-81ed8c0ac274",
+          "comment": "Inicialização da dimensão da janela",
+          "command": "setWindowSize",
+          "target": "1907x1392",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "afe7fce3-29f2-450d-be17-b94bf1363fbe",
+          "comment": "Cliquei em \"Play vs robot\"",
+          "command": "click",
+          "target": "xpath=//button[contains(.,'Play vs robot')]",
+          "targets": [
+            [
+              "xpath=//button[contains(.,'Play vs robot')]",
+              "xpath:innerText"
+            ],
+            [
+              "css=.w-100:nth-child(2) > .btn .flex-grow-1",
+              "css:finder"
+            ],
+            [
+              "xpath=//app-juicy-button[2]/button/span[2]/span",
+              "xpath:position"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "7d79f7a0-94ae-4375-b552-7977ab5fe5be",
+          "comment": "Esperei pela janela do nickname ou pelo início da partida",
+          "command": "waitForElementPresent",
+          "target": "css=input[placeholder='Nickname'], .opponent table.table-board",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "88e7552e-5bca-4a8e-a227-be1ced138e00",
+          "comment": "Verifiquei se é pedido um nickname",
+          "command": "storeXpathCount",
+          "target": "//input[@placeholder='Nickname']",
+          "targets": [],
+          "value": "janelaNickname"
+        },
+        {
+          "id": "679dd180-23fc-4ee9-83f5-5c119f1cfba2",
+          "comment": "Se for pedido um nickname",
+          "command": "if",
+          "target": "${janelaNickname} > 0",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3034da9a-6dc4-4378-a7f5-dfb4872a9575",
+          "comment": "Escrevi o nickname",
+          "command": "type",
+          "target": "css=input[placeholder='Nickname']",
+          "targets": [
+            [
+              "css=input[placeholder='Nickname']",
+              "css:attributes"
+            ],
+            [
+              "css=.input-xl",
+              "css:finder"
+            ],
+            [
+              "xpath=//input[@type='text']",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=//input",
+              "xpath:position"
+            ]
+          ],
+          "value": "TesteES"
+        },
+        {
+          "id": "2fa1cc85-8b69-45ee-8177-22174e0b0162",
+          "comment": "Confirmei o nickname",
+          "command": "click",
+          "target": "xpath=//button[contains(.,'Continue')]",
+          "targets": [
+            [
+              "xpath=//button[contains(.,'Continue')]",
+              "xpath:innerText"
+            ],
+            [
+              "css=.p-3 > .btn",
+              "css:finder"
+            ],
+            [
+              "xpath=//button[@type='submit']",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=//footer/button",
+              "xpath:position"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "02250100-bf04-4f1c-bed7-9320343959d2",
+          "comment": "Fim do preenchimento do nickname",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c6f36a90-4560-4f40-b78d-079f90ecbc29",
+          "comment": "Verifiquei se a partida já começou",
+          "command": "storeXpathCount",
+          "target": "//div[contains(@class,'opponent')]//table",
+          "targets": [],
+          "value": "partida"
+        },
+        {
+          "id": "73690265-0646-4a60-948d-6d917046dadf",
+          "comment": "Enquanto a partida não começar",
+          "command": "while",
+          "target": "${partida} == 0",
+          "targets": [],
+          "value": "3"
+        },
+        {
+          "id": "0fd4441d-46c1-4d2c-9e4f-a93e94bd497d",
+          "comment": "Dei tempo ao jogo para criar a partida",
+          "command": "pause",
+          "target": "4000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "94fb0714-3135-4dd4-bd2a-804de636c41e",
+          "comment": "Verifiquei de novo se a partida começou",
+          "command": "storeXpathCount",
+          "target": "//div[contains(@class,'opponent')]//table",
+          "targets": [],
+          "value": "partida"
+        },
+        {
+          "id": "cad2a3a6-960a-4b6c-90f9-3f71e433d273",
+          "comment": "Se a partida ficou presa a carregar",
+          "command": "if",
+          "target": "${partida} == 0",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "663bc134-08dd-44f5-ad72-0be80c8b435e",
+          "comment": "Recarreguei a página da Batalha Naval",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "81a72ac3-83d3-4958-8138-91bb1e25965f",
+          "comment": "Cliquei outra vez em \"Play vs robot\"",
+          "command": "click",
+          "target": "xpath=//button[contains(.,'Play vs robot')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6a980f2c-a77f-46c3-869f-d91b41d5bbe9",
+          "comment": "Fim da nova tentativa",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6b8377bc-f67e-4050-a81d-379d335f3030",
+          "comment": "Fim da espera pela partida",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6ec886de-5db0-4c07-be53-1ccb112c63e7",
+          "comment": "Esperei que a partida começasse",
+          "command": "waitForElementPresent",
+          "target": "css=.opponent table.table-board",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "e3940646-b2ad-4e0c-b5c3-0adef3694b2b",
+          "comment": "Verifiquei a grelha \"Your boats\"",
+          "command": "assertText",
+          "target": "css=.current-player .header",
+          "targets": [],
+          "value": "Your boats"
+        },
+        {
+          "id": "7092f330-9006-4d32-93be-5425ded4bf47",
+          "comment": "Contei as casas da minha grelha",
+          "command": "storeXpathCount",
+          "target": "//div[contains(@class,'current-player')]//td",
+          "targets": [],
+          "value": "casasMinhas"
+        },
+        {
+          "id": "220c7bb8-e420-4176-aa12-5864244dd608",
+          "comment": "Verifiquei que a minha grelha tem 10×10 casas",
+          "command": "assert",
+          "target": "casasMinhas",
+          "targets": [],
+          "value": "100"
+        },
+        {
+          "id": "6fe0f1ac-0f4d-4f1a-834a-dcbe32ca66b2",
+          "comment": "Contei as casas da grelha do robô",
+          "command": "storeXpathCount",
+          "target": "//div[contains(@class,'opponent')]//td",
+          "targets": [],
+          "value": "casasAdversario"
+        },
+        {
+          "id": "a2f24b98-193b-4a32-a8fe-34199208183c",
+          "comment": "Verifiquei que a grelha do robô tem 10×10 casas",
+          "command": "assert",
+          "target": "casasAdversario",
+          "targets": [],
+          "value": "100"
+        },
+        {
+          "id": "0ce8a251-515b-45bc-9e19-55f31602c099",
+          "comment": "Contei as casas ocupadas pela minha frota",
+          "command": "storeXpathCount",
+          "target": "//div[contains(@class,'current-player')]//div[contains(@class,'ship-cell')]",
+          "targets": [],
+          "value": "casasNavios"
+        },
+        {
+          "id": "54acae0d-44bc-48c4-9558-9d6f407b57e2",
+          "comment": "Verifiquei a frota de 5+4+3+3+2 = 17 casas",
+          "command": "assert",
+          "target": "casasNavios",
+          "targets": [],
+          "value": "17"
+        },
+        {
+          "id": "e2ac3e61-8674-477a-a005-a5d471af5491",
+          "comment": "Verifiquei que os navios do robô estão escondidos",
+          "command": "assertElementNotPresent",
+          "target": "css=.opponent .ship-cell",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "863b3093-14ad-476e-8075-2459b608ac74",
+      "name": "UserStoryTest18",
+      "commands": [
+        {
+          "id": "a978e0a3-8512-499b-b2d3-a4527c5029c5",
+          "comment": "Abri a página da Batalha Naval",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f1829e1f-9d17-4b2b-ac15-479929261dc0",
+          "comment": "Inicialização da dimensão da janela",
+          "command": "setWindowSize",
+          "target": "1907x1392",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ded077fa-63d3-4e9f-93df-1ce4f1aca804",
+          "comment": "Cliquei em \"Play vs robot\"",
+          "command": "click",
+          "target": "xpath=//button[contains(.,'Play vs robot')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "608e967a-31b9-47d4-8f00-daec98174ea5",
+          "comment": "Esperei pela janela do nickname ou pelo início da partida",
+          "command": "waitForElementPresent",
+          "target": "css=input[placeholder='Nickname'], .opponent table.table-board",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "08fc0a39-5d0d-4f73-8ba3-0ab09b51f305",
+          "comment": "Verifiquei se é pedido um nickname",
+          "command": "storeXpathCount",
+          "target": "//input[@placeholder='Nickname']",
+          "targets": [],
+          "value": "janelaNickname"
+        },
+        {
+          "id": "93bf4b40-5774-4948-9ce2-e232aa14f0bb",
+          "comment": "Se for pedido um nickname",
+          "command": "if",
+          "target": "${janelaNickname} > 0",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0bd660a9-c960-48a6-a2f8-a34e6e91ba21",
+          "comment": "Escrevi o nickname",
+          "command": "type",
+          "target": "css=input[placeholder='Nickname']",
+          "targets": [],
+          "value": "TesteES"
+        },
+        {
+          "id": "fefc446c-bcea-408d-b947-3b3341e4bf01",
+          "comment": "Confirmei o nickname",
+          "command": "click",
+          "target": "xpath=//button[contains(.,'Continue')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8329d64c-6a18-4247-b29e-d93fb03a05d8",
+          "comment": "Fim do preenchimento do nickname",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "515daf24-b4b7-4262-992a-e507a8d95199",
+          "comment": "Verifiquei se a partida já começou",
+          "command": "storeXpathCount",
+          "target": "//div[contains(@class,'opponent')]//table",
+          "targets": [],
+          "value": "partida"
+        },
+        {
+          "id": "c16c2da9-4bac-441d-b342-088e2148f95e",
+          "comment": "Enquanto a partida não começar",
+          "command": "while",
+          "target": "${partida} == 0",
+          "targets": [],
+          "value": "3"
+        },
+        {
+          "id": "3cdc890a-e910-4022-bf5d-d7931ba61d58",
+          "comment": "Dei tempo ao jogo para criar a partida",
+          "command": "pause",
+          "target": "4000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "394c8f17-b396-4a75-b001-5933220c2d75",
+          "comment": "Verifiquei de novo se a partida começou",
+          "command": "storeXpathCount",
+          "target": "//div[contains(@class,'opponent')]//table",
+          "targets": [],
+          "value": "partida"
+        },
+        {
+          "id": "1f93c210-f196-4b2f-ad13-3341af5bd455",
+          "comment": "Se a partida ficou presa a carregar",
+          "command": "if",
+          "target": "${partida} == 0",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4c864449-88af-4486-8d26-950727649b5a",
+          "comment": "Recarreguei a página da Batalha Naval",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "83349a2f-5b77-4a5c-8d5c-c901a548d756",
+          "comment": "Cliquei outra vez em \"Play vs robot\"",
+          "command": "click",
+          "target": "xpath=//button[contains(.,'Play vs robot')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "756863ac-c9b3-4ead-a22a-b104e364bf9f",
+          "comment": "Fim da nova tentativa",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6c55b545-4b5e-4801-a735-7ddee5d24ee0",
+          "comment": "Fim da espera pela partida",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "642425af-2840-4acc-9f96-12b36246e1cd",
+          "comment": "Esperei que a partida começasse",
+          "command": "waitForElementPresent",
+          "target": "css=.opponent table.table-board",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "2df04066-09f8-4f38-86f2-4cd331a2292d",
+          "comment": "Esperei que o jogo decidisse quem começa",
+          "command": "pause",
+          "target": "1500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "17647a2f-e9e7-4ff5-a7e7-4ef34c8245e7",
+          "comment": "Verifiquei que a casa A1 ainda não foi atingida",
+          "command": "storeXpathCount",
+          "target": "//div[contains(@class,'opponent')]//td[contains(@class,'cell-0-0')][.//*[contains(@class,'hit')]]",
+          "targets": [],
+          "value": "tiroFeito"
+        },
+        {
+          "id": "19ac5c3e-6ada-46fd-8145-877ce00cca6e",
+          "comment": "Enquanto o tiro sobre A1 não ficar registado",
+          "command": "while",
+          "target": "${tiroFeito} == 0",
+          "targets": [],
+          "value": "10"
+        },
+        {
+          "id": "8765b2f6-45d4-47ae-8f4a-d1a50f0e4ac0",
+          "comment": "Esperei pela minha vez",
+          "command": "waitForElementPresent",
+          "target": "css=div.opponent:not(.disable)",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "ac786c51-8e1f-4dc3-b5c7-68d36aeb27ed",
+          "comment": "Esperei que o jogo terminasse as animações do robô",
+          "command": "pause",
+          "target": "3000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6fc65b71-2e67-4c69-a742-78e81b609a61",
+          "comment": "Confirmei que continua a ser a minha vez",
+          "command": "waitForElementPresent",
+          "target": "css=div.opponent:not(.disable)",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "0601a9c0-aa5a-42fc-8cba-25e633361e48",
+          "comment": "Disparei o míssil simples sobre a casa A1 do robô",
+          "command": "click",
+          "target": "css=.opponent td.cell-0-0",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fda95210-9a06-40f7-8bd7-489f89ee3c75",
+          "comment": "Comecei a contar o tempo de espera pela resposta",
+          "command": "store",
+          "target": "0",
+          "targets": [],
+          "value": "espera"
+        },
+        {
+          "id": "ea4ee07b-d3cf-49b4-a32b-65509909791c",
+          "comment": "Verifiquei se o tiro ficou registado",
+          "command": "storeXpathCount",
+          "target": "//div[contains(@class,'opponent')]//td[contains(@class,'cell-0-0')][.//*[contains(@class,'hit')]]",
+          "targets": [],
+          "value": "tiroFeito"
+        },
+        {
+          "id": "bfb30261-4e1f-4992-a7f0-0206f560c993",
+          "comment": "Enquanto o jogo não responder (até 6 segundos)",
+          "command": "while",
+          "target": "${tiroFeito} == 0 && ${espera} < 12",
+          "targets": [],
+          "value": "20"
+        },
+        {
+          "id": "bf7f55be-60bb-4480-85fe-23f163723e35",
+          "comment": "Esperei meio segundo pela resposta do jogo",
+          "command": "pause",
+          "target": "500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "950391fb-1f9c-4b20-9529-bc9303f15ba3",
+          "comment": "Verifiquei de novo se o tiro ficou registado",
+          "command": "storeXpathCount",
+          "target": "//div[contains(@class,'opponent')]//td[contains(@class,'cell-0-0')][.//*[contains(@class,'hit')]]",
+          "targets": [],
+          "value": "tiroFeito"
+        },
+        {
+          "id": "50f25a6b-6a46-466f-babf-a91ba3a0f027",
+          "comment": "Contei mais meio segundo de espera",
+          "command": "executeScript",
+          "target": "return ${espera} + 1",
+          "targets": [],
+          "value": "espera"
+        },
+        {
+          "id": "5868f072-fe03-46d1-862f-5b0ed22478ec",
+          "comment": "Fim da espera pela resposta do jogo",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0405b42d-b40b-4634-a6de-a450f10f48e8",
+          "comment": "Fim da repetição do tiro",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2268a01d-100c-4b68-87b5-8d18faa2fbd7",
+          "comment": "Verifiquei que o tiro ficou registado",
+          "command": "waitForElementPresent",
+          "target": "css=.opponent td.cell-0-0 [class*='hit']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "7f69e18d-3ad6-446d-b10f-711877904054",
+          "comment": "Verifiquei que a casa mostra fogo ou salpico de água",
+          "command": "assertElementPresent",
+          "target": "css=.opponent td.cell-0-0 .fire, .opponent td.cell-0-0 .no-hit",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "001ff0db-4fa4-4de7-b01b-cdb03c45ae97",
+          "comment": "Contei os tiros na grelha do robô",
+          "command": "storeXpathCount",
+          "target": "//div[contains(@class,'opponent')]//td[.//*[contains(@class,'hit')]]",
+          "targets": [],
+          "value": "tirosAntes"
+        },
+        {
+          "id": "e1d8db07-a60d-4561-a1c3-6ea178bd21a8",
+          "comment": "Cliquei outra vez na mesma casa",
+          "command": "click",
+          "target": "css=.opponent td.cell-0-0",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4607a8e7-8cf7-4fb8-b47a-c07be41027b7",
+          "comment": "Esperei pela resposta do jogo",
+          "command": "pause",
+          "target": "2000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9daa7541-f709-426f-91a6-06e864cf2acf",
+          "comment": "Voltei a contar os tiros",
+          "command": "storeXpathCount",
+          "target": "//div[contains(@class,'opponent')]//td[.//*[contains(@class,'hit')]]",
+          "targets": [],
+          "value": "tirosDepois"
+        },
+        {
+          "id": "d2c90206-3e6b-494a-b6e4-3d20a7999823",
+          "comment": "Verifiquei que não houve um novo tiro",
+          "command": "assert",
+          "target": "tirosDepois",
+          "targets": [],
+          "value": "${tirosAntes}"
+        }
+      ]
+    },
+    {
+      "id": "58a73186-b86f-4d7c-b40f-3838e524a188",
+      "name": "UserStoryTest19",
+      "commands": [
+        {
+          "id": "cdf233ff-ffc8-4092-972b-5f963f013240",
+          "comment": "Abri a página da Batalha Naval",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7162b3dd-00a6-4421-855c-6f993163c85e",
+          "comment": "Inicialização da dimensão da janela",
+          "command": "setWindowSize",
+          "target": "1907x1392",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0e90239d-9257-4830-a9e2-672608ae3ded",
+          "comment": "Cliquei em \"Play vs robot\"",
+          "command": "click",
+          "target": "xpath=//button[contains(.,'Play vs robot')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b1e742b8-6a20-4a9d-a2dc-0c73a85c58dd",
+          "comment": "Esperei pela janela do nickname ou pelo início da partida",
+          "command": "waitForElementPresent",
+          "target": "css=input[placeholder='Nickname'], .opponent table.table-board",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "68624124-0353-4319-82c6-d0a281019afb",
+          "comment": "Verifiquei se é pedido um nickname",
+          "command": "storeXpathCount",
+          "target": "//input[@placeholder='Nickname']",
+          "targets": [],
+          "value": "janelaNickname"
+        },
+        {
+          "id": "b6865f06-a5ce-4603-bf08-385671ebe33b",
+          "comment": "Se for pedido um nickname",
+          "command": "if",
+          "target": "${janelaNickname} > 0",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8b9a0727-fabc-4284-911d-e74a1ce4fd63",
+          "comment": "Escrevi o nickname",
+          "command": "type",
+          "target": "css=input[placeholder='Nickname']",
+          "targets": [],
+          "value": "TesteES"
+        },
+        {
+          "id": "0479dfa2-8125-4b30-98ef-5e8c5c5ff51d",
+          "comment": "Confirmei o nickname",
+          "command": "click",
+          "target": "xpath=//button[contains(.,'Continue')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e46e4d4d-d4a8-4929-beff-246942b9be9e",
+          "comment": "Fim do preenchimento do nickname",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "465a4a3e-8204-4939-bed5-171bdc33c755",
+          "comment": "Verifiquei se a partida já começou",
+          "command": "storeXpathCount",
+          "target": "//div[contains(@class,'opponent')]//table",
+          "targets": [],
+          "value": "partida"
+        },
+        {
+          "id": "3bb5a833-bf6a-4b77-801f-cb2f24cf4b1d",
+          "comment": "Enquanto a partida não começar",
+          "command": "while",
+          "target": "${partida} == 0",
+          "targets": [],
+          "value": "3"
+        },
+        {
+          "id": "d0cee30f-f36a-40e0-9f45-7fd139cac4cf",
+          "comment": "Dei tempo ao jogo para criar a partida",
+          "command": "pause",
+          "target": "4000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2376d8c5-5e1b-44f6-9f80-c7da32e947d4",
+          "comment": "Verifiquei de novo se a partida começou",
+          "command": "storeXpathCount",
+          "target": "//div[contains(@class,'opponent')]//table",
+          "targets": [],
+          "value": "partida"
+        },
+        {
+          "id": "59103a0e-e781-4ab3-9d0b-a774e7ae61d0",
+          "comment": "Se a partida ficou presa a carregar",
+          "command": "if",
+          "target": "${partida} == 0",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "21b7e2fd-ddb3-4896-87f8-a185030888a3",
+          "comment": "Recarreguei a página da Batalha Naval",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3351fbcf-0103-46c0-b217-880d0c4850d6",
+          "comment": "Cliquei outra vez em \"Play vs robot\"",
+          "command": "click",
+          "target": "xpath=//button[contains(.,'Play vs robot')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e125a5dc-322f-4fd9-831b-0a533bfc17c6",
+          "comment": "Fim da nova tentativa",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "98c0dc68-dfad-4c2d-8b18-ad62f7d5c9d5",
+          "comment": "Fim da espera pela partida",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "89b672f4-8537-42c1-9055-a71f5d2a33c3",
+          "comment": "Esperei que a partida começasse",
+          "command": "waitForElementPresent",
+          "target": "css=.opponent table.table-board",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "89ada5f2-7097-433f-8a43-ce44240e25d8",
+          "comment": "Esperei que o jogo decidisse quem começa",
+          "command": "pause",
+          "target": "1500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "05a0d112-554a-48c9-9d2a-8a3732bac176",
+          "comment": "Esperei pela minha vez",
+          "command": "waitForElementPresent",
+          "target": "css=div.opponent:not(.disable)",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "a97875a1-4c81-4735-a849-92b5546f0e1d",
+          "comment": "Verifiquei que tenho 2 grandes mísseis",
+          "command": "assertText",
+          "target": "xpath=//div[@id='player_weapons']//button[img[@alt='missile']]/span",
+          "targets": [],
+          "value": "2"
+        },
+        {
+          "id": "200ad292-e941-4198-97d5-96f6707168ba",
+          "comment": "Escolhi o grande míssil",
+          "command": "click",
+          "target": "xpath=//div[@id='player_weapons']//button[img[@alt='missile']]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "034c61bb-52ef-49bb-8d7f-32e3d4bbcdb4",
+          "comment": "Verifiquei que o grande míssil ficou selecionado",
+          "command": "assertElementPresent",
+          "target": "xpath=//div[@id='player_weapons']//button[img[@alt='missile']][contains(@class,'is-selected')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a7b3d8f6-1001-4f99-8782-ff5b02b9d681",
+          "comment": "Verifiquei que a casa F6 ainda não foi atingida",
+          "command": "storeXpathCount",
+          "target": "//div[contains(@class,'opponent')]//td[contains(@class,'cell-5-5')][.//*[contains(@class,'hit')]]",
+          "targets": [],
+          "value": "tiroFeito"
+        },
+        {
+          "id": "7f2bc8a1-43b4-4b7c-9b63-846f914063a0",
+          "comment": "Enquanto o tiro sobre F6 não ficar registado",
+          "command": "while",
+          "target": "${tiroFeito} == 0",
+          "targets": [],
+          "value": "10"
+        },
+        {
+          "id": "a5797bd6-bae8-4105-ad12-2dbbf70bb81e",
+          "comment": "Esperei pela minha vez",
+          "command": "waitForElementPresent",
+          "target": "css=div.opponent:not(.disable)",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "136b88df-de01-4ca7-b91f-a60325c7bb63",
+          "comment": "Esperei que o jogo terminasse as animações do robô",
+          "command": "pause",
+          "target": "3000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "facd0656-9eaf-473d-94c4-f79f699f1715",
+          "comment": "Confirmei que continua a ser a minha vez",
+          "command": "waitForElementPresent",
+          "target": "css=div.opponent:not(.disable)",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "08b63017-6192-4bee-81d1-96435ffae2a1",
+          "comment": "Escolhi o míssil simples para limpar a seleção",
+          "command": "click",
+          "target": "xpath=//div[@id='player_weapons']//button[img[@alt='default']]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9b10194e-9285-4c74-9507-ae9dc1d3421a",
+          "comment": "Escolhi o grande míssil",
+          "command": "click",
+          "target": "xpath=//div[@id='player_weapons']//button[img[@alt='missile']]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5e840092-4447-4eba-8e4f-a73a064fda0b",
+          "comment": "Confirmei que o grande míssil está escolhido",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[@id='player_weapons']//button[img[@alt='missile']][contains(@class,'is-selected')]",
+          "targets": [],
+          "value": "5000"
+        },
+        {
+          "id": "bb6425c1-7e61-490c-999e-03a01f504a5d",
+          "comment": "Disparei o grande míssil sobre a casa F6 do robô",
+          "command": "click",
+          "target": "css=.opponent td.cell-5-5",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "b9f7e314-369e-405e-96de-5ee87490356c",
+          "comment": "Comecei a contar o tempo de espera pela resposta",
+          "command": "store",
+          "target": "0",
+          "targets": [],
+          "value": "espera"
+        },
+        {
+          "id": "51a59a73-42cc-4c46-910c-090a0c731624",
+          "comment": "Verifiquei se o tiro ficou registado",
+          "command": "storeXpathCount",
+          "target": "//div[contains(@class,'opponent')]//td[contains(@class,'cell-5-5')][.//*[contains(@class,'hit')]]",
+          "targets": [],
+          "value": "tiroFeito"
+        },
+        {
+          "id": "b81b9650-c992-4a8e-a6eb-3aae2de5cdc6",
+          "comment": "Enquanto o jogo não responder (até 6 segundos)",
+          "command": "while",
+          "target": "${tiroFeito} == 0 && ${espera} < 12",
+          "targets": [],
+          "value": "20"
+        },
+        {
+          "id": "5750172c-f2fb-490c-b280-4f92cde18d39",
+          "comment": "Esperei meio segundo pela resposta do jogo",
+          "command": "pause",
+          "target": "500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f4592d6f-d186-413f-bc71-f6438695d4e7",
+          "comment": "Verifiquei de novo se o tiro ficou registado",
+          "command": "storeXpathCount",
+          "target": "//div[contains(@class,'opponent')]//td[contains(@class,'cell-5-5')][.//*[contains(@class,'hit')]]",
+          "targets": [],
+          "value": "tiroFeito"
+        },
+        {
+          "id": "ae8f07dd-9114-4091-83a0-2c2a86122d49",
+          "comment": "Contei mais meio segundo de espera",
+          "command": "executeScript",
+          "target": "return ${espera} + 1",
+          "targets": [],
+          "value": "espera"
+        },
+        {
+          "id": "ff0d3cc0-1594-449d-a0f1-769462af91b7",
+          "comment": "Fim da espera pela resposta do jogo",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7157b782-6dae-4f27-8ded-5f912f25f389",
+          "comment": "Fim da repetição do tiro",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fc018b57-8534-4f90-85a9-6805da3f2b04",
+          "comment": "Esperei pelo resultado do disparo",
+          "command": "waitForElementPresent",
+          "target": "css=.opponent td.cell-6-5 [class*='hit']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "5da909c7-b44e-447a-bd5a-cad8f43b6a7b",
+          "comment": "Esperei que a casa F5 da cruz fosse atingida",
+          "command": "waitForElementPresent",
+          "target": "css=.opponent td.cell-4-5 [class*='hit']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "2537619f-21de-414d-b960-df8b079d65e6",
+          "comment": "Esperei que a casa E6 da cruz fosse atingida",
+          "command": "waitForElementPresent",
+          "target": "css=.opponent td.cell-5-4 [class*='hit']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "4e58ce19-1db6-4766-ad64-50a945cecac9",
+          "comment": "Esperei que a casa F6 da cruz fosse atingida",
+          "command": "waitForElementPresent",
+          "target": "css=.opponent td.cell-5-5 [class*='hit']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "c56ab0f4-a47d-4b93-b2ed-b952315fa2c9",
+          "comment": "Esperei que a casa G6 da cruz fosse atingida",
+          "command": "waitForElementPresent",
+          "target": "css=.opponent td.cell-5-6 [class*='hit']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "f652c91c-93ff-41d4-abee-b8452d2ca200",
+          "comment": "Contei as casas atingidas",
+          "command": "storeXpathCount",
+          "target": "//div[contains(@class,'opponent')]//td[.//*[contains(@class,'hit')]]",
+          "targets": [],
+          "value": "casasAtingidas"
+        },
+        {
+          "id": "16bba178-a689-4b5b-b86d-c4a18727edd8",
+          "comment": "Verifiquei a cruz de 5 casas",
+          "command": "assert",
+          "target": "casasAtingidas",
+          "targets": [],
+          "value": "5"
+        },
+        {
+          "id": "d2b116bc-2eb4-4dba-9d6b-db910c1b45d1",
+          "comment": "Esperei que o contador de grandes mísseis fosse atualizado",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[@id='player_weapons']//button[img[@alt='missile']]/span[normalize-space()='1']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "81a3070e-08b3-4c96-919c-b50722f0771e",
+          "comment": "Verifiquei que fiquei com 1 grande míssil",
+          "command": "assertText",
+          "target": "xpath=//div[@id='player_weapons']//button[img[@alt='missile']]/span",
+          "targets": [],
+          "value": "1"
+        },
+        {
+          "id": "97d2ef34-c429-4e9d-a89c-c22a795980c6",
+          "comment": "Esperei pela atualização da vez",
+          "command": "pause",
+          "target": "1500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "76a6118a-1a0d-466e-b815-219028342138",
+          "comment": "Verifiquei que a casa C3 ainda não foi atingida",
+          "command": "storeXpathCount",
+          "target": "//div[contains(@class,'opponent')]//td[contains(@class,'cell-2-2')][.//*[contains(@class,'hit')]]",
+          "targets": [],
+          "value": "tiroFeito"
+        },
+        {
+          "id": "c3b9e2d3-934f-4ecc-9d73-71844798a7d0",
+          "comment": "Enquanto o tiro sobre C3 não ficar registado",
+          "command": "while",
+          "target": "${tiroFeito} == 0",
+          "targets": [],
+          "value": "10"
+        },
+        {
+          "id": "c4702af4-1523-47a0-b459-1b51788f22c1",
+          "comment": "Esperei pela minha vez",
+          "command": "waitForElementPresent",
+          "target": "css=div.opponent:not(.disable)",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "cec87d26-baf2-40ab-acc2-bb1db2301c36",
+          "comment": "Esperei que o jogo terminasse as animações do robô",
+          "command": "pause",
+          "target": "3000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "53f8a580-6adf-4278-87ac-799489623386",
+          "comment": "Confirmei que continua a ser a minha vez",
+          "command": "waitForElementPresent",
+          "target": "css=div.opponent:not(.disable)",
+          "targets": [],
+          "value": "30000"
+        },
+        {
+          "id": "beba95a7-699d-48ce-b28c-7cdf448cf7f7",
+          "comment": "Escolhi o míssil simples para limpar a seleção",
+          "command": "click",
+          "target": "xpath=//div[@id='player_weapons']//button[img[@alt='default']]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c256dd44-5353-4726-9be6-a6ee658e3ecb",
+          "comment": "Escolhi o grande míssil",
+          "command": "click",
+          "target": "xpath=//div[@id='player_weapons']//button[img[@alt='missile']]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "295c3954-6578-4321-a7c8-348304469ebd",
+          "comment": "Confirmei que o grande míssil está escolhido",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[@id='player_weapons']//button[img[@alt='missile']][contains(@class,'is-selected')]",
+          "targets": [],
+          "value": "5000"
+        },
+        {
+          "id": "354a56ba-6aaf-480a-9acf-9ede41507b26",
+          "comment": "Disparei o grande míssil sobre a casa C3 do robô",
+          "command": "click",
+          "target": "css=.opponent td.cell-2-2",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "80c20861-47d5-4550-b491-be4ac6b986ea",
+          "comment": "Comecei a contar o tempo de espera pela resposta",
+          "command": "store",
+          "target": "0",
+          "targets": [],
+          "value": "espera"
+        },
+        {
+          "id": "44b80c8e-b1ee-412c-9506-95fd5a3e7325",
+          "comment": "Verifiquei se o tiro ficou registado",
+          "command": "storeXpathCount",
+          "target": "//div[contains(@class,'opponent')]//td[contains(@class,'cell-2-2')][.//*[contains(@class,'hit')]]",
+          "targets": [],
+          "value": "tiroFeito"
+        },
+        {
+          "id": "2fcc328d-f838-4a4f-ad36-b4a8e95c0055",
+          "comment": "Enquanto o jogo não responder (até 6 segundos)",
+          "command": "while",
+          "target": "${tiroFeito} == 0 && ${espera} < 12",
+          "targets": [],
+          "value": "20"
+        },
+        {
+          "id": "6e5f4de1-6e55-45f0-a8f8-82bca242df54",
+          "comment": "Esperei meio segundo pela resposta do jogo",
+          "command": "pause",
+          "target": "500",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a89237f0-5200-4bfa-9c8e-92ed58320436",
+          "comment": "Verifiquei de novo se o tiro ficou registado",
+          "command": "storeXpathCount",
+          "target": "//div[contains(@class,'opponent')]//td[contains(@class,'cell-2-2')][.//*[contains(@class,'hit')]]",
+          "targets": [],
+          "value": "tiroFeito"
+        },
+        {
+          "id": "a739134c-f018-4261-86d1-4dfe34ebcc5d",
+          "comment": "Contei mais meio segundo de espera",
+          "command": "executeScript",
+          "target": "return ${espera} + 1",
+          "targets": [],
+          "value": "espera"
+        },
+        {
+          "id": "3c4b23a6-4a51-4392-a1d9-5aedfc04df46",
+          "comment": "Fim da espera pela resposta do jogo",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "63e93bb7-6668-4f6f-a0a9-ce2c6e158736",
+          "comment": "Fim da repetição do tiro",
+          "command": "end",
+          "target": "",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "25d6c97e-040c-446a-adaa-287ad549d576",
+          "comment": "Esperei pelo resultado do disparo",
+          "command": "waitForElementPresent",
+          "target": "css=.opponent td.cell-2-2 [class*='hit']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "48425000-806a-4a66-b680-6774ed225a0e",
+          "comment": "Esperei que o contador de grandes mísseis fosse atualizado",
+          "command": "waitForElementPresent",
+          "target": "xpath=//div[@id='player_weapons']//button[img[@alt='missile']]/span[normalize-space()='0']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "9f65ac2d-0f25-483f-8d8e-5fe22aa907e2",
+          "comment": "Verifiquei que fiquei sem grandes mísseis",
+          "command": "assertText",
+          "target": "xpath=//div[@id='player_weapons']//button[img[@alt='missile']]/span",
+          "targets": [],
+          "value": "0"
+        },
+        {
+          "id": "9399a9a4-7dfc-4327-89ee-2366d431dd5b",
+          "comment": "Verifiquei que o grande míssil deixou de poder ser escolhido",
+          "command": "assertElementPresent",
+          "target": "xpath=//div[@id='player_weapons']//button[img[@alt='missile']][@disabled]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "17fc391a-776f-4ea2-816c-4bb7637653b6",
+      "name": "UserStoryTest20",
+      "commands": [
+        {
+          "id": "9cd9ad1b-5fb5-47ff-929d-5c168b8e3a75",
+          "comment": "Abri a página da Batalha Naval",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "a2083ab2-c7d9-4d3a-a4fa-36c1ed67a9ac",
+          "comment": "Inicialização da dimensão da janela",
+          "command": "setWindowSize",
+          "target": "1907x1392",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1b2d223c-1078-49cd-9c59-288b0da93fc9",
+          "comment": "Verifiquei a secção de perguntas frequentes",
+          "command": "assertElementPresent",
+          "target": "xpath=//h2[normalize-space()='Frequently asked questions']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "589bf80d-e847-4c2b-a93c-74207b5b0eee",
+          "comment": "Contei as perguntas",
+          "command": "storeXpathCount",
+          "target": "//h2[normalize-space()='Frequently asked questions']/following-sibling::h3",
+          "targets": [],
+          "value": "numPerguntas"
+        },
+        {
+          "id": "1c59e084-201b-4970-8f90-fbe1efc12733",
+          "comment": "Verifiquei que existem 7 perguntas",
+          "command": "assert",
+          "target": "numPerguntas",
+          "targets": [],
+          "value": "7"
+        },
+        {
+          "id": "8763fb88-3158-407a-9b55-ee0ee748fde4",
+          "comment": "Verifiquei a pergunta 1: \"How do you win at Battleship?\"",
+          "command": "assertElementPresent",
+          "target": "xpath=//h3[normalize-space()='How do you win at Battleship?']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "d8e1994c-ac38-4eea-8865-a6c0387eb88b",
+          "comment": "Verifiquei a pergunta 2: \"How many ships are in Battleship?\"",
+          "command": "assertElementPresent",
+          "target": "xpath=//h3[normalize-space()='How many ships are in Battleship?']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "05eec6c4-9b12-4df2-9eb4-e25b6d0fed85",
+          "comment": "Verifiquei a pergunta 3: \"What is the best Battleship strategy?\"",
+          "command": "assertElementPresent",
+          "target": "xpath=//h3[normalize-space()='What is the best Battleship strategy?']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "67446adb-9839-47de-b4e6-9ac19b1052aa",
+          "comment": "Verifiquei a pergunta 4: \"What weapons can I use in Battleship?\"",
+          "command": "assertElementPresent",
+          "target": "xpath=//h3[normalize-space()='What weapons can I use in Battleship?']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "12d3d646-d65a-4e35-b97e-d176f509589c",
+          "comment": "Verifiquei a pergunta 5: \"Can I play Battleship against the computer?\"",
+          "command": "assertElementPresent",
+          "target": "xpath=//h3[normalize-space()='Can I play Battleship against the computer?']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f9a795ff-6569-4add-b44d-4d527cf9ffc6",
+          "comment": "Verifiquei a pergunta 6: \"How big is the Battleship board?\"",
+          "command": "assertElementPresent",
+          "target": "xpath=//h3[normalize-space()='How big is the Battleship board?']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2f642928-3870-4668-b89d-71d8037c24f4",
+          "comment": "Verifiquei a pergunta 7: \"Is Battleship free on papergames.io?\"",
+          "command": "assertElementPresent",
+          "target": "xpath=//h3[normalize-space()='Is Battleship free on papergames.io?']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "655ae690-a089-4ab5-b97e-6937901edf69",
+          "comment": "Selecionei a pergunta sobre jogar contra o computador",
+          "command": "click",
+          "target": "xpath=//h3[normalize-space()='Can I play Battleship against the computer?']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "82d047db-0e38-4783-a9e1-585c732e3db7",
+          "comment": "Verifiquei que a resposta está visível",
+          "command": "waitForElementVisible",
+          "target": "xpath=//h3[normalize-space()='Can I play Battleship against the computer?']/following-sibling::p[1]",
+          "targets": [],
+          "value": "5000"
+        }
+      ]
+    },
+    {
+      "id": "0de53ed0-36e8-44cd-8cc6-a4743c19b124",
+      "name": "UserStoryTest21",
+      "commands": [
+        {
+          "id": "f4ccf82f-102c-4b49-a8df-900d07cef1e2",
+          "comment": "Abri a página da Batalha Naval",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "5c0380bd-0fce-4921-b419-f30917619674",
+          "comment": "Inicialização da dimensão da janela",
+          "command": "setWindowSize",
+          "target": "1907x1392",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "87b62342-443e-4c73-9c2e-1c4b6f8f2902",
+          "comment": "Verifiquei o emblema \"Get it on Playstore\"",
+          "command": "waitForElementVisible",
+          "target": "css=img[alt='Get it on Playstore']",
+          "targets": [],
+          "value": "5000"
+        },
+        {
+          "id": "39a1c2dc-5a78-4356-8baa-bbb882aac301",
+          "comment": "Verifiquei o emblema \"Get it on the AppStore\"",
+          "command": "waitForElementVisible",
+          "target": "css=img[alt='Get it on the AppStore']",
+          "targets": [],
+          "value": "5000"
+        },
+        {
+          "id": "1e415096-54d3-4124-851c-1ace9903a595",
+          "comment": "Verifiquei que o emblema aponta para a app na Play Store",
+          "command": "assertElementPresent",
+          "target": "css=a[href*='play.google.com'][href*='io.papergames.app'] img[alt='Get it on Playstore']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "7d0baed3-ab56-4e1d-bc16-0587a6b086c0",
+          "comment": "Verifiquei que o emblema aponta para a App Store",
+          "command": "assertElementPresent",
+          "target": "css=a[href*='apps.apple.com'] img[alt='Get it on the AppStore']",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "bd51c14e-3af0-45fb-b47d-43b95a5eeb0a",
+      "name": "UserStoryTest22",
+      "commands": [
+        {
+          "id": "35e9025d-04c3-4bf1-b0c9-3137b7abc3fe",
+          "comment": "Abri a página da Batalha Naval",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3c71c74a-ac56-405b-9c0c-5cb22067da6a",
+          "comment": "Inicialização da dimensão da janela",
+          "command": "setWindowSize",
+          "target": "1907x1392",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "4aebf91c-22f0-426c-917c-89ec0e45fce6",
+          "comment": "Verifiquei a ligação \"Integrate this game\"",
+          "command": "assertElementPresent",
+          "target": "linkText=Integrate this game",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "29b65ff0-b4e5-439c-bc06-b74f34d7088e",
+          "comment": "Cliquei em \"Integrate this game\"",
+          "command": "click",
+          "target": "linkText=Integrate this game",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6f31c476-828d-4046-90ac-f0f873f97a66",
+          "comment": "Verifiquei a página \"Games as a Service\"",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[normalize-space()='Games as a Service']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "0cc505cb-1b6e-4d9d-80b6-04e5dc9e44b7",
+          "comment": "Voltei à página da Batalha Naval",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "12837c06-8f06-4fcd-bfc8-8f1344c950e9",
+          "comment": "Escolhi \"Developers\" no menu \"Resources\"",
+          "command": "click",
+          "target": "linkText=Developers",
+          "targets": [],
+          "value": "",
+          "opensWindow": true,
+          "windowHandleName": "win_developers",
+          "windowTimeout": 5000
+        },
+        {
+          "id": "b62688a8-37a4-495d-ae96-391276150272",
+          "comment": "Mudei para o separador novo",
+          "command": "selectWindow",
+          "target": "handle=${win_developers}",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f335e7f8-853e-41ab-81b8-a404dbb7808f",
+          "comment": "Esperei pela página de programadores",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[normalize-space()='Developer tools']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "34badbed-71c8-4bc7-a365-aaa527999ee7",
+          "comment": "Guardei o domínio da página",
+          "command": "executeScript",
+          "target": "return window.location.hostname",
+          "targets": [],
+          "value": "dominio"
+        },
+        {
+          "id": "1d15d5b9-7be6-4a7a-9dbe-cd0732b1c443",
+          "comment": "Verifiquei que abriu developers.papergames.io",
+          "command": "assert",
+          "target": "dominio",
+          "targets": [],
+          "value": "developers.papergames.io"
+        }
+      ]
+    },
+    {
+      "id": "486e8e47-6705-4f3e-8bc6-40d3ec202613",
+      "name": "UserStoryTest23",
+      "commands": [
+        {
+          "id": "5f004f79-9e2f-431e-abc4-7bc7cdd91481",
+          "comment": "Abri a página da Batalha Naval",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "26bd91ad-296c-40f1-815b-1d8ac884b29d",
+          "comment": "Inicialização da dimensão da janela",
+          "command": "setWindowSize",
+          "target": "1907x1392",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "67266146-e5db-4d86-9389-6aba6d817c3a",
+          "comment": "Verifiquei a ligação \"Privacy\" no rodapé",
+          "command": "assertElementPresent",
+          "target": "xpath=//footer//a[normalize-space()='Privacy']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "49a598f5-e38a-4742-a3ee-10cf77a037d4",
+          "comment": "Verifiquei a ligação \"Terms & conditions\" no rodapé",
+          "command": "assertElementPresent",
+          "target": "xpath=//footer//a[normalize-space()='Terms & conditions']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6acc4ce4-df97-4ab0-b12a-cb009c44db00",
+          "comment": "Verifiquei a ligação \"Content moderation\" no rodapé",
+          "command": "assertElementPresent",
+          "target": "xpath=//footer//a[normalize-space()='Content moderation']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0dd9f5b4-7d4e-469b-ac1e-be39564f802b",
+          "comment": "Cliquei em \"Privacy\"",
+          "command": "click",
+          "target": "xpath=//footer//a[normalize-space()='Privacy']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "3c803e52-88f2-4243-ad26-97faf318bcf1",
+          "comment": "Esperei pela política de privacidade",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[normalize-space()='Privacy Policy']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "930dfc22-1a89-4e71-a02d-08224254cf4b",
+          "comment": "Guardei o endereço da página",
+          "command": "executeScript",
+          "target": "return window.location.pathname",
+          "targets": [],
+          "value": "caminho"
+        },
+        {
+          "id": "bde348b6-5af4-4f39-867e-194ea2e8fa31",
+          "comment": "Verifiquei o endereço da política de privacidade",
+          "command": "assert",
+          "target": "caminho",
+          "targets": [],
+          "value": "/en/blog/privacy-policy"
+        },
+        {
+          "id": "66b84265-7a33-49fa-b2bf-58d4edbc6042",
+          "comment": "Voltei à página da Batalha Naval",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ece1cb9a-a689-4b5b-9197-effd24645788",
+          "comment": "Cliquei em \"Terms & conditions\"",
+          "command": "click",
+          "target": "xpath=//footer//a[normalize-space()='Terms & conditions']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0a0ac377-e1c1-4e51-a8a3-c474953d2c72",
+          "comment": "Esperei pelos termos e condições",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[normalize-space()='Terms and Conditions']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "5dc5e36f-76e3-4f69-99bd-c58baf07d82a",
+          "comment": "Guardei o endereço da página",
+          "command": "executeScript",
+          "target": "return window.location.pathname",
+          "targets": [],
+          "value": "caminho"
+        },
+        {
+          "id": "63c58d04-3624-40fb-91e2-7320019a66c1",
+          "comment": "Verifiquei o endereço dos termos e condições",
+          "command": "assert",
+          "target": "caminho",
+          "targets": [],
+          "value": "/en/blog/terms-conditions"
+        },
+        {
+          "id": "86945c56-6a75-49e8-82b5-d4a5ab815f6b",
+          "comment": "Voltei à página da Batalha Naval",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0dbc5af3-083e-407b-a6f4-beee9a5abc2d",
+          "comment": "Cliquei em \"Content moderation\"",
+          "command": "click",
+          "target": "xpath=//footer//a[normalize-space()='Content moderation']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c6a90190-6ea7-42b5-9cd7-e2c0c6cdbefd",
+          "comment": "Esperei pela política de moderação",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[normalize-space()='Content Moderation Policy']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "c6671224-ab12-4728-8740-a0a27bfee85b",
+          "comment": "Guardei o endereço da página",
+          "command": "executeScript",
+          "target": "return window.location.pathname",
+          "targets": [],
+          "value": "caminho"
+        },
+        {
+          "id": "9bab49b5-d097-4e3d-ab50-0119ad80e4f6",
+          "comment": "Verifiquei o endereço da política de moderação",
+          "command": "assert",
+          "target": "caminho",
+          "targets": [],
+          "value": "/en/blog/content-moderation-policy"
+        }
+      ]
+    },
+    {
+      "id": "8ed6cb84-fe05-4f81-a00c-1bcffbabe3e1",
+      "name": "UserStoryTest24",
+      "commands": [
+        {
+          "id": "38952f62-1a08-4ea8-8e8d-af196633aeea",
+          "comment": "Abri a página da Batalha Naval",
+          "command": "open",
+          "target": "/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9532c3d4-2aa8-46c8-b694-c886939d2e21",
+          "comment": "Inicialização da dimensão da janela",
+          "command": "setWindowSize",
+          "target": "1907x1392",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "ecff63e3-b87e-4392-94b5-6b9c93555751",
+          "comment": "Escolhi \"Changelog\" no menu \"Resources\"",
+          "command": "click",
+          "target": "linkText=Changelog",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2dbe70c2-919a-4248-b301-d8546c0f20ff",
+          "comment": "Esperei pela página do changelog",
+          "command": "waitForElementPresent",
+          "target": "xpath=//h1[normalize-space()='Changelog']",
+          "targets": [],
+          "value": "10000"
+        },
+        {
+          "id": "fc28bc29-d274-4108-a382-d4e59505f888",
+          "comment": "Verifiquei o título da página",
+          "command": "assertTitle",
+          "target": "Changelog - papergames.io",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "875dbd73-7b3d-4427-ac4e-3d72b424a1f8",
+          "comment": "Guardei o endereço da página",
+          "command": "executeScript",
+          "target": "return window.location.pathname",
+          "targets": [],
+          "value": "caminho"
+        },
+        {
+          "id": "da40cdfa-61bb-4a59-bae7-4996ebda7db3",
+          "comment": "Verifiquei o endereço do changelog",
+          "command": "assert",
+          "target": "caminho",
+          "targets": [],
+          "value": "/en/changelog"
+        },
+        {
+          "id": "b5f88cd2-26e5-49fe-b6e9-d207be89c9b2",
+          "comment": "Verifiquei o formato da 1.ª entrada (versão e data)",
+          "command": "executeScript",
+          "target": "return /^[0-9]+[.][0-9]+[.][0-9]+ [(][0-9]{4}-[0-9]{2}-[0-9]{2}[)]$/.test(document.querySelector('h2').textContent.trim())",
+          "targets": [],
+          "value": "formatoOk"
+        },
+        {
+          "id": "8388d884-c223-4041-8234-affd9852273c",
+          "comment": "Confirmei que as entradas têm número de versão e data",
+          "command": "assert",
+          "target": "formatoOk",
+          "targets": [],
+          "value": "true"
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "f2491b3d-b1a3-4124-b089-5745a7e8c7ec",
+      "name": "Default Suite",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "c264dc19-e768-45fb-b740-d97d2104b653",
+        "863b3093-14ad-476e-8075-2459b608ac74",
+        "58a73186-b86f-4d7c-b40f-3838e524a188",
+        "17fc391a-776f-4ea2-816c-4bb7637653b6",
+        "0de53ed0-36e8-44cd-8cc6-a4743c19b124",
+        "bd51c14e-3af0-45fb-b47d-43b95a5eeb0a",
+        "486e8e47-6705-4f3e-8bc6-40d3ec202613",
+        "8ed6cb84-fe05-4f81-a00c-1bcffbabe3e1"
+      ]
+    }
+  ],
+  "urls": [
+    "https://papergames.io/"
+  ],
+  "plugins": []
+}
