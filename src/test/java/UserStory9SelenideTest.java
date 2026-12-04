@@ -38,7 +38,6 @@ public class UserStory9SelenideTest {
     void testUserStory9() {
         userStory9Page.abrirPaginaBatalhaNaval();
         userStory9Page.clicarJogarContraRobo();
-        userStory9Page.preencherEConfirmarNickname("Joana");
         boolean celulaSelecionada = userStory9Page.selecionarCelulaGrelha();
         userStory9Page.dispararTiroSeAlvoVisivel();
         userStory9Page.verificarGrelhaPresente();

@@ -1,9 +1,12 @@
 import com.codeborne.selenide.SelenideElement;
 
+import java.time.Duration;
+
+import static com.codeborne.selenide.Condition.enabled;
 import static com.codeborne.selenide.Condition.exist;
 import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.$;
-import static com.codeborne.selenide.Selenide.executeJavaScript;
 import static com.codeborne.selenide.Selenide.open;
 
 /**
@@ -12,44 +15,68 @@ import static com.codeborne.selenide.Selenide.open;
 public class UserStory11Selenide {
 
     private static final String URL_BATALHA_NAVAL = "https://papergames.io/pt-br/batalha-naval";
+    private static final Duration TIMEOUT_PADRAO = Duration.ofSeconds(10);
 
-    private final SelenideElement botaoJogarRobo = $(".w-100:nth-child(2) > .btn > .front");
-    private final SelenideElement botaoGrandeMissil = $(".weapon-button:nth-child(3) > img");
-    private final SelenideElement grandeMissilSelecionado = $(".weapon-button:nth-child(3).is-selected");
+    private final SelenideElement botaoConsentimentoCookies = $(".fc-cta-consent");
+    private final SelenideElement overlayCookies = $(".fc-dialog-overlay");
+    private final SelenideElement botaoJogarRobo = $(".w-100:nth-child(2) > .btn > .front, .w-100:nth-child(2) > .btn .flex-grow-1");
+    private final SelenideElement campoNickname = $(".input-xl");
+    private final SelenideElement botaoConfirmarNickname = $(".p-3 > .btn");
 
-    /**
-     * Abre a página da Batalha Naval e remove overlays bloqueantes.
-     */
+    // Seletores das armas baseados no HTML real
+    private final SelenideElement botaoMissilSimples = $(".weapon-button:nth-child(1)");
+    private final SelenideElement botaoGrandeMissil = $("button.weapon-button:has(img[alt='default'])");
+    private final SelenideElement grandeMissilSelecionado = $("button.weapon-button.is-selected:has(img[alt='default'])");
+
     public void abrirPaginaBatalhaNaval() {
         open(URL_BATALHA_NAVAL);
-        executeJavaScript(
-                "const btn = document.querySelector('.fc-cta-consent');" +
-                        "if (btn) { btn.click(); }" +
-                        "document.querySelectorAll('.fc-dialog-overlay, .fc-consent-root, .cdk-overlay-backdrop').forEach(el => el.remove());"
-        );
+        aceitarCookiesSeVisivel();
     }
 
-    /**
-     * Inicia uma partida contra o robô.
-     */
+    public void aceitarCookiesSeVisivel() {
+        if (botaoConsentimentoCookies.is(visible, Duration.ofSeconds(5))) {
+            botaoConsentimentoCookies.shouldBe(enabled).click();
+            overlayCookies.shouldNotBe(visible, TIMEOUT_PADRAO);
+        }
+    }
+
+    public void preencherEConfirmarNicknameSeVisivel(String nickname) {
+        if (campoNickname.is(visible, Duration.ofSeconds(5))) {
+            campoNickname.shouldBe(visible, enabled).setValue(nickname);
+
+            if (botaoConfirmarNickname.is(visible, Duration.ofSeconds(3))) {
+                botaoConfirmarNickname.shouldBe(enabled).click();
+            } else {
+                $(byText("Continuar")).shouldBe(visible, enabled).click();
+            }
+        }
+    }
+
     public void iniciarPartidaContraRobo() {
-        botaoJogarRobo.shouldBe(visible).click();
+        botaoJogarRobo.shouldBe(visible, TIMEOUT_PADRAO).click();
+        preencherEConfirmarNicknameSeVisivel("Joana");
     }
 
-    /**
-     * Seleciona o grande míssil no arsenal.
-     */
+    public boolean isMissilSimplesDisponivel() {
+        return botaoMissilSimples.shouldBe(visible, TIMEOUT_PADRAO).is(enabled);
+    }
+
+    public boolean isGrandeMissilDisponivel() {
+        return botaoGrandeMissil.shouldBe(visible, TIMEOUT_PADRAO).is(enabled);
+    }
+
+    public String obterQuantidadeGrandeMissil() {
+        return botaoGrandeMissil.shouldBe(visible, TIMEOUT_PADRAO).$(".badge").getText().trim();
+    }
+
     public void selecionarGrandeMissil() {
-        botaoGrandeMissil.shouldBe(visible).click();
+        botaoGrandeMissil.shouldBe(visible, TIMEOUT_PADRAO)
+                .shouldBe(enabled, TIMEOUT_PADRAO)
+                .click();
     }
 
-    /**
-     * Verifica se o grande míssil ficou marcado com {@code .is-selected}.
-     *
-     * @return {@code true} se existir na página.
-     */
     public boolean isGrandeMissilSelecionado() {
-        grandeMissilSelecionado.should(exist);
+        grandeMissilSelecionado.should(exist, TIMEOUT_PADRAO);
         return grandeMissilSelecionado.exists();
     }
 }

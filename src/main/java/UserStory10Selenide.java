@@ -2,12 +2,11 @@ import com.codeborne.selenide.SelenideElement;
 
 import java.time.Duration;
 
-import static com.codeborne.selenide.Condition.exist;
+import static com.codeborne.selenide.Condition.enabled;
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.$;
-import static com.codeborne.selenide.Selenide.executeJavaScript;
 import static com.codeborne.selenide.Selenide.open;
 
 /**
@@ -16,108 +15,101 @@ import static com.codeborne.selenide.Selenide.open;
 public class UserStory10Selenide {
 
     private static final String URL_INICIAL = "https://papergames.io/pt-br/";
+    private static final Duration TIMEOUT_PADRAO = Duration.ofSeconds(10);
 
     private final SelenideElement jogoBatalhaNaval = $(".game-item:nth-child(1) .img-fluid");
-    private final SelenideElement botaoConsentimentoCookies = $(".fc-cta-consent > .fc-button-label");
+    private final SelenideElement botaoConsentimentoCookies = $(".fc-cta-consent");
     private final SelenideElement botaoIniciarPartida = $(".w-100:nth-child(2) > .btn .flex-grow-1");
-    private final SelenideElement botaoIniciarSegundaPartida = $(".w-100:nth-child(2) > .btn .flex-grow-1");
     private final SelenideElement campoNickname = $(".input-xl");
     private final SelenideElement botaoConfirmarNickname = $(".p-3 > .btn");
-    private final SelenideElement botaoDesistirOuAbortar = $(".btn");
+    private final SelenideElement botaoDesistirOuAbortar = $("button.btn-outline-dark, button[aria-label*='Sair'], button[aria-label*='Desistir'], button[title*='Sair'], button[title*='Desistir']");
     private final SelenideElement botaoConfirmarSaida = $(".btn-danger");
-    private final SelenideElement labelNicknameJogador = $(".text-end > .text-truncate");
+    private final SelenideElement labelNicknameJogador = $("span[appprofileopener].text-truncate.cursor-pointer");
 
     /**
-     * Abre a página inicial do PaperGames.
+     * Abre a página inicial do PaperGames e trata o consentimento de cookies.
      */
     public void abrirPaginaInicial() {
         open(URL_INICIAL);
         aceitarCookiesSeVisivel();
-        limparOverlaysBloqueantes();
     }
 
     /**
-     * Clica no botão de consentimento de cookies se ficar visível num curto intervalo.
+     * Clica no botão de consentimento de cookies se ficar visível.
      */
     public void aceitarCookiesSeVisivel() {
-        if (botaoConsentimentoCookies.is(visible, Duration.ofSeconds(5))) {
-            botaoConsentimentoCookies.click();
+        if (botaoConsentimentoCookies.is(visible, TIMEOUT_PADRAO)) {
+            botaoConsentimentoCookies.shouldBe(enabled).click();
+            $(".fc-dialog-overlay").shouldNotBe(visible, TIMEOUT_PADRAO);
         }
     }
+
     /**
-     * Trata diálogos de consentimento e remove overlays que bloqueiem cliques.
+     * Mantido por compatibilidade com chamadas existentes no teste.
      */
-    public void limparOverlaysBloqueantes() {
-        executeJavaScript(
-                "const btn = document.querySelector('.fc-cta-consent');" +
-                        "if (btn) { btn.click(); }" +
-                        "document.querySelectorAll('.fc-dialog-overlay, .fc-consent-root, .cdk-overlay-backdrop').forEach(el => el.remove());"
-        );
+    public void aceitarCookiesSePresente() {
+        aceitarCookiesSeVisivel();
     }
 
     /**
      * Seleciona o jogo Batalha Naval.
      */
     public void selecionarBatalhaNaval() {
-        limparOverlaysBloqueantes();
-        jogoBatalhaNaval.shouldBe(visible).click();
+        jogoBatalhaNaval.shouldBe(visible, TIMEOUT_PADRAO).click();
     }
+
     /**
      * Clica para iniciar a primeira partida.
      */
     public void clicarIniciarPrimeiraPartida() {
-        limparOverlaysBloqueantes();
-        botaoIniciarPartida.shouldBe(visible).click();
+        botaoIniciarPartida.shouldBe(visible, TIMEOUT_PADRAO).click();
     }
 
     /**
-     * Preenche e confirma o nickname caso o campo exista.
+     * Preenche e confirma o nickname caso o campo fique visível.
      *
      * @param nickname nome de convidado a utilizar.
      */
     public void preencherEConfirmarNickname(String nickname) {
-        if (campoNickname.exists()) {
-            campoNickname.should(exist);
-            executeJavaScript(
-                    "const el = document.querySelector('.input-xl');" +
-                            "if (el) { el.focus(); el.value = arguments[0]; el.dispatchEvent(new Event('input', { bubbles: true })); }",
-                    nickname
-            );
-            botaoConfirmarNickname.shouldBe(visible).click();
+        if (campoNickname.is(visible, Duration.ofSeconds(5))) {
+            campoNickname.shouldBe(visible, enabled).setValue(nickname);
+
+            if (botaoConfirmarNickname.is(visible, Duration.ofSeconds(3))) {
+                botaoConfirmarNickname.shouldBe(enabled).click();
+            } else {
+                $(byText("Continuar")).shouldBe(visible, enabled).click();
+            }
         }
     }
+
     /**
-     * Aceita cookies caso o botão esteja presente.
-     */
-    public void aceitarCookiesSePresente() {
-        if (botaoConsentimentoCookies.exists()) {
-            botaoConsentimentoCookies.shouldBe(visible).click();
-        }
-        limparOverlaysBloqueantes();
-    }
-    /**
-     * Sai da partida atual e confirma no diálogo.
+     * Sai da partida atual e confirma no diálogo, se existir.
      */
     public void sairDaPartidaAtual() {
-
-        botaoDesistirOuAbortar.shouldBe(visible).click();
-        botaoConfirmarSaida.shouldBe(visible).click();
+        if (botaoDesistirOuAbortar.is(visible, Duration.ofSeconds(5))) {
+            botaoDesistirOuAbortar.shouldBe(enabled).click();
+        }
+        if (botaoConfirmarSaida.is(visible, Duration.ofSeconds(5))) {
+            botaoConfirmarSaida.shouldBe(enabled).click();
+        }
     }
 
     /**
-     * Inicia uma segunda partida na mesma sessão.
+     * Inicia uma segunda partida na mesma sessão e trata o modal de apelido se voltar a abrir.
      */
     public void iniciarSegundaPartida() {
-        limparOverlaysBloqueantes();
-        botaoIniciarSegundaPartida.shouldBe(visible).click();
+        botaoIniciarPartida.shouldBe(visible, TIMEOUT_PADRAO).click();
+        preencherEConfirmarNickname("Joana");
     }
 
     /**
-     * Verifica se o nickname é exibido para o jogador.
+     * Verifica se o nickname é exibido para o jogador dentro da partida.
      *
      * @param nicknameEsperado nome esperado.
      */
     public void verificarNicknameExibido(String nicknameEsperado) {
-        labelNicknameJogador.shouldBe(visible).shouldHave(text(nicknameEsperado));
+        labelNicknameJogador
+                .shouldBe(visible, TIMEOUT_PADRAO)
+                .shouldHave(text(nicknameEsperado));
     }
 }

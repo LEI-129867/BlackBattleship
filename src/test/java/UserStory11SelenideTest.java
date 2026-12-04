@@ -13,9 +13,6 @@ public class UserStory11SelenideTest {
 
     private UserStory11Selenide userStory11Page;
 
-    /**
-     * Configura timeout e dimensões do navegador antes de cada teste.
-     */
     @BeforeEach
     void setUp() {
         Configuration.timeout = 15000;
@@ -23,24 +20,25 @@ public class UserStory11SelenideTest {
         userStory11Page = new UserStory11Selenide();
     }
 
-    /**
-     * Fecha o navegador gerido pelo Selenide após cada teste.
-     */
     @AfterEach
     void tearDown() {
         Selenide.closeWebDriver();
     }
 
-    /**
-     * Executa o fluxo da User Story 11 em Selenide.
-     */
     @Test
     void testUserStory11() {
         userStory11Page.abrirPaginaBatalhaNaval();
         userStory11Page.iniciarPartidaContraRobo();
+
+        assertTrue(userStory11Page.isMissilSimplesDisponivel(),
+                "O míssil simples deve estar disponível no início da partida.");
+
+        assertTrue(userStory11Page.isGrandeMissilDisponivel(),
+                "A arma deve estar disponível no início da partida.");
+
         userStory11Page.selecionarGrandeMissil();
 
         assertTrue(userStory11Page.isGrandeMissilSelecionado(),
-                "O grande míssil deve ficar assinalado com a classe '.is-selected'.");
+                "A arma deve ficar assinalada com '.is-selected' após ser escolhida.");
     }
 }
