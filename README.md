@@ -134,9 +134,7 @@ Prioridade: Should · Estimativa: 5 SP · Automatizável: ✅
 **Critérios de aceitação**
 1. **Dado** que estou na página da Batalha Naval, **quando** clico em "Create tournament", **então** abre `https://papergames.io/en/t/create-tournament`.
 2. **Dado** que estou nessa página, **então** existe um campo para o nome do torneio, com a indicação "This is what your friends will see".
-3. **Dado** que preenchi o nome e confirmei, **então** é gerada uma ligação única para partilhar o torneio.
-
-> Nota (28/11/2026): ao confirmar a criação do torneio sem sessão iniciada, o site apresenta a janela de início de sessão ("Welcome back!") em vez de gerar a ligação de partilha, fazendo o teste ao critério 3 falhar por bloqueio de autenticação.
+3. **Dado** que preenchi o nome e confirmei, **sem sessão iniciada**, **então** o site apresenta a janela de início de sessão ("Welcome back!"). Com sessão iniciada, é gerada uma ligação única para partilhar o torneio *(não automatizado: requer conta)*.
 
 ---
 
