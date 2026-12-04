@@ -4,12 +4,11 @@ import static com.codeborne.selenide.Condition.exactText;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selectors.byXpath;
 import static com.codeborne.selenide.Selenide.$;
+import static com.codeborne.selenide.Selenide.executeJavaScript;
 import static com.codeborne.selenide.Selenide.open;
 
 /**
  * Page Object Class em Selenide para a User Story 13.
- * Encapsula os localizadores e interações de navegação para "Meus torneios",
- * validação do estado sem torneios e abertura do formulário de criação de torneio.
  */
 public class UserStory13Selenide {
 
@@ -22,28 +21,33 @@ public class UserStory13Selenide {
     private final SelenideElement tituloCriacaoTorneio = $("h1");
 
     /**
-     * Abre a página inicial do PaperGames no navegador gerido pelo Selenide.
+     * Abre a página inicial e remove overlays bloqueantes.
      */
     public void abrirPaginaInicial() {
         open(URL_INICIAL);
+        executeJavaScript(
+                "const btn = document.querySelector('.fc-cta-consent');" +
+                        "if (btn) { btn.click(); }" +
+                        "document.querySelectorAll('.fc-dialog-overlay, .fc-consent-root, .cdk-overlay-backdrop').forEach(el => el.remove());"
+        );
     }
 
     /**
-     * Aguarda que a opção "Meus torneios" esteja visível e clica para navegar.
+     * Clica em "Meus torneios".
      */
     public void clicarMeusTorneios() {
         menuMeusTorneios.shouldBe(visible).click();
     }
 
     /**
-     * Verifica se o cabeçalho "Meus torneios" corresponde exatamente ao texto esperado.
+     * Verifica o cabeçalho "Meus torneios".
      */
     public void verificarCabecalhoMeusTorneios() {
         tituloMeusTorneios.shouldBe(visible).shouldHave(exactText("Meus torneios"));
     }
 
     /**
-     * Verifica a mensagem apresentada quando o utilizador ainda não tem torneios.
+     * Verifica a mensagem quando não existem torneios.
      */
     public void verificarMensagemSemTorneios() {
         mensagemSemTorneios.shouldBe(visible)
@@ -51,14 +55,14 @@ public class UserStory13Selenide {
     }
 
     /**
-     * Clica no botão para iniciar a criação de um torneio.
+     * Clica no botão para criar torneio.
      */
     public void clicarCriarTorneio() {
         botaoCriarTorneio.shouldBe(visible).click();
     }
 
     /**
-     * Verifica se o título da página corresponde a "Criação do torneio".
+     * Verifica o título da página de criação do torneio.
      */
     public void verificarCabecalhoCriacaoTorneio() {
         tituloCriacaoTorneio.shouldBe(visible).shouldHave(exactText("Criação do torneio"));

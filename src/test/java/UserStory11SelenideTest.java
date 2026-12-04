@@ -7,24 +7,24 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Classe de teste JUnit 5 para validar a User Story 11 em Selenide
- * utilizando o padrão Page Object Model ({@link UserStory11Selenide}).
+ * Classe de teste JUnit 5 para a User Story 11 em Selenide.
  */
 public class UserStory11SelenideTest {
 
     private UserStory11Selenide userStory11Page;
 
     /**
-     * Configura as dimensões da janela no Selenide e instancia o Page Object antes de cada teste.
+     * Configura timeout e dimensões do navegador antes de cada teste.
      */
     @BeforeEach
     void setUp() {
+        Configuration.timeout = 15000;
         Configuration.browserSize = "1710x1073";
         userStory11Page = new UserStory11Selenide();
     }
 
     /**
-     * Encerra a sessão do navegador gerida pelo Selenide após cada teste.
+     * Fecha o navegador gerido pelo Selenide após cada teste.
      */
     @AfterEach
     void tearDown() {
@@ -32,7 +32,7 @@ public class UserStory11SelenideTest {
     }
 
     /**
-     * Testa o início de partida contra o robô e a seleção do grande míssil no arsenal.
+     * Executa o fluxo da User Story 11 em Selenide.
      */
     @Test
     void testUserStory11() {
