@@ -1,54 +1,25 @@
 package iscteiul.ista.blackbattleship.pages;
 
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
+import com.codeborne.selenide.SelenideElement;
+import io.qameta.allure.Step;
+import org.openqa.selenium.support.FindBy;
 
-import java.time.Duration;
+/** Page Object da US01: página do jogo. */
+public class UserStory1Page extends BasePage {
+    @FindBy(css = "h1") private SelenideElement cabecalho;
+    @FindBy(xpath = "//*[contains(text(),'First to sink all opponent ships wins')]") private SelenideElement subtitulo;
+    @FindBy(xpath = "//*[(self::button or self::a)][contains(.,'Play with a friend')]") private SelenideElement jogarAmigo;
+    @FindBy(xpath = "//*[(self::button or self::a)][contains(.,'Play vs robot')]") private SelenideElement jogarRobot;
+    @FindBy(xpath = "//*[(self::button or self::a)][contains(.,'Create tournament')]") private SelenideElement criarTorneio;
+    @FindBy(xpath = "//*[(self::button or self::a)][contains(.,'Play online with a random player')]") private SelenideElement jogarAleatorio;
 
-/**
- * Page Object correspondente ao cenário {@code UserStoryTest1} do projeto
- * {@code TestSuite_129865} para a página do jogo Battleship Online em
- * {@code papergames.io}.
- */
-public class UserStory1 {
+    @Step("Abrir a página do Battleship")
+    public UserStory1Page abrir() { abrirUrl(BATTLESHIP_URL); return this; }
 
-    /**
-     * URL base da página do jogo Battleship Online.
-     */
-    public static final String BATTLESHIP_URL = "https://papergames.io/en/battleship";
-
-    private final WebDriver driver;
-    private final WebDriverWait wait;
-
-    /**
-     * Inicializa o Page Object com a instância ativa do {@link WebDriver}.
-     *
-     * @param driver instância do WebDriver utilizada para interagir com o browser
-     */
-    public UserStory1(WebDriver driver) {
-        this.driver = driver;
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-    }
-
-    /**
-     * Abre a página principal do Battleship Online e aguarda que o título
-     * do separador esteja disponível.
-     */
-    public void abrirPaginaBattleship() {
-        driver.get(BATTLESHIP_URL);
-        wait.until(d -> d.getTitle() != null && !d.getTitle().isBlank());
-    }
-
-    /**
-     * Aguarda até que o título do separador corresponda ao valor esperado e
-     * devolve o título atual da página.
-     *
-     * @param tituloEsperado título esperado do separador do browser
-     * @return o título atual do separador após o carregamento
-     */
-    public String obterTituloSeparador(String tituloEsperado) {
-        wait.until(ExpectedConditions.titleIs(tituloEsperado));
-        return driver.getTitle();
-    }
+    public SelenideElement cabecalho() { return cabecalho; }
+    public SelenideElement subtitulo() { return subtitulo; }
+    public SelenideElement jogarAmigo() { return jogarAmigo; }
+    public SelenideElement jogarRobot() { return jogarRobot; }
+    public SelenideElement criarTorneio() { return criarTorneio; }
+    public SelenideElement jogarAleatorio() { return jogarAleatorio; }
 }
