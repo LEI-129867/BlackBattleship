@@ -78,6 +78,19 @@ public class PaginaBatalhaNaval {
     }
 
     /**
+     * Localizador de uma ligação do menu lateral "Resources" (Changelog, Developers, …).
+     *
+     * <p>Há ligações com o mesmo texto no rodapé; este localizador só encontra a do menu.</p>
+     *
+     * @param texto texto exato da ligação
+     * @return localizador XPath da ligação
+     */
+    protected static By ligacaoNoMenuResources(String texto) {
+        return By.xpath("//caption[normalize-space()='Resources']/parent::*//a[normalize-space()="
+                + literalXPath(texto) + "]");
+    }
+
+    /**
      * Desloca a página até o elemento ficar visível e clica nele, como faria uma pessoa.
      *
      * @param localizador localizador do elemento
