@@ -19,6 +19,13 @@
 </properties>
 
 <dependencies>
+    <!-- Selenium WebDriver: as Page Object Classes (src/main/java) precisam dele para compilar.
+         Mesma versão que o Selenide já traz, para não haver conflitos. -->
+    <dependency>
+        <groupId>org.seleniumhq.selenium</groupId>
+        <artifactId>selenium-java</artifactId>
+        <version>4.26.0</version>
+    </dependency>
     <dependency>
         <groupId>io.qameta.allure</groupId>
         <artifactId>allure-junit5</artifactId>
