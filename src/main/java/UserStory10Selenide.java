@@ -19,8 +19,8 @@ public class UserStory10Selenide {
 
     private final SelenideElement jogoBatalhaNaval = $(".game-item:nth-child(1) .img-fluid");
     private final SelenideElement botaoConsentimentoCookies = $(".fc-cta-consent > .fc-button-label");
-    private final SelenideElement botaoIniciarPartida = $(byText("Jogar contra robô"));
-    private final SelenideElement botaoIniciarSegundaPartida = $(byText("Jogar contra robô"));
+    private final SelenideElement botaoIniciarPartida = $(".w-100:nth-child(2) > .btn .flex-grow-1");
+    private final SelenideElement botaoIniciarSegundaPartida = $(".w-100:nth-child(2) > .btn .flex-grow-1");
     private final SelenideElement campoNickname = $(".input-xl");
     private final SelenideElement botaoConfirmarNickname = $(".p-3 > .btn");
     private final SelenideElement botaoDesistirOuAbortar = $(".btn");
@@ -33,7 +33,6 @@ public class UserStory10Selenide {
     public void abrirPaginaInicial() {
         open(URL_INICIAL);
         aceitarCookiesSeVisivel();
-
         limparOverlaysBloqueantes();
     }
 
