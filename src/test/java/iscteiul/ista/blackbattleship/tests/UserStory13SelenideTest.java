@@ -2,6 +2,8 @@ package iscteiul.ista.blackbattleship.tests;
 
 import com.codeborne.selenide.Configuration;
 import com.codeborne.selenide.Selenide;
+import com.codeborne.selenide.logevents.SelenideLogger;
+import io.qameta.allure.selenide.AllureSelenide;
 import iscteiul.ista.blackbattleship.pages.UserStory13Selenide;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -19,6 +21,8 @@ public class UserStory13SelenideTest {
      */
     @BeforeEach
     void setUp() {
+        SelenideLogger.addListener("AllureSelenide",
+                new AllureSelenide().screenshots(true).savePageSource(true));
         Configuration.timeout = 15000;
         Configuration.browserSize = "1710x1073";
         userStory13Page = new UserStory13Selenide();
