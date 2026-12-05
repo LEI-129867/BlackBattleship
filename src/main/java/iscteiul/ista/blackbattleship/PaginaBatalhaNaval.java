@@ -40,10 +40,11 @@ public class PaginaBatalhaNaval {
     }
 
     /**
-     * Abre a página da Batalha Naval.
+     * Abre a página da Batalha Naval e, se a janela de cookies aparecer, aceita-os.
      */
     public void abrir() {
         driver.get(URL);
+        ConsentimentoCookies.esperarEAceitar(driver, Duration.ofSeconds(5));
     }
 
     /**
@@ -93,12 +94,15 @@ public class PaginaBatalhaNaval {
     /**
      * Desloca a página até o elemento ficar visível e clica nele, como faria uma pessoa.
      *
+     * <p>Se a janela de cookies estiver à frente, aceita-os antes de clicar.</p>
+     *
      * @param localizador localizador do elemento
      */
     protected void deslocarEClicar(By localizador) {
+        ConsentimentoCookies.aceitarSeVisivel(driver);
         WebElement elemento = espera.until(ExpectedConditions.presenceOfElementLocated(localizador));
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", elemento);
-        espera.until(ExpectedConditions.elementToBeClickable(elemento)).click();
+        ConsentimentoCookies.clicar(driver, espera.until(ExpectedConditions.elementToBeClickable(elemento)));
     }
 
     /**
