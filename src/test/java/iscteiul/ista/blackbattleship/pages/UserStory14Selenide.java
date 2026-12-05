@@ -1,3 +1,5 @@
+package iscteiul.ista.blackbattleship.pages;
+
 import com.codeborne.selenide.SelenideElement;
 
 import static com.codeborne.selenide.Condition.exactText;

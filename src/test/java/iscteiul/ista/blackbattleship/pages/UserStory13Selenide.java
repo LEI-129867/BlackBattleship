@@ -1,3 +1,5 @@
+package iscteiul.ista.blackbattleship.pages;
+
 import com.codeborne.selenide.SelenideElement;
 
 import java.time.Duration;
