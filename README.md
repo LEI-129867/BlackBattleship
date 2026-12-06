@@ -1,6 +1,7 @@
 # BlackBattleship
 
 Testes de aceitação (caixa-preta) ao jogo [Battleship Online do papergames.io](https://papergames.io/en/battleship) — Engenharia de Software, ficha laboratorial n.º 5 (ISCTE, 2026/2027).
+Link do vídeo de demonstração: https://youtu.be/-codqO9p-BA
 
 ## Grupo
 | Número | Nome |
